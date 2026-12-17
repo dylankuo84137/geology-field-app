@@ -1,0 +1,480 @@
+/* 各畫面的版面。共用色票與元件在 app.css。 */
+
+
+/* 頂端儀表（尋寶、答題、背包、車上路線共用） */
+.hud { margin: 0 0 1rem; }
+.hud-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.hud h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; min-width: 0; overflow-wrap: anywhere; }
+.hud-site { display: block; font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0.06em; color: var(--brass); }
+.hud-stop { display: block; font-family: var(--font-display); font-size: 1.75rem; font-weight: 900; color: var(--parch); }
+.hud-count {
+  flex: none;
+  padding: 0.15rem 0.75rem;
+  border-radius: 14px;
+  background: var(--brass);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 900;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+/* 岩層色帶：依地點分段，格數跟著資料；已收集的格子填該地點的顏色 */
+.strata { display: flex; gap: 6px; margin-top: 0.75rem; }
+.strata-seg { display: flex; gap: 2px; flex: var(--n) 0 0; min-width: 0; }
+.strata-seg .cell { flex: 1; height: 10px; border-radius: 2px; background: rgba(255, 255, 255, 0.16); }
+.strata-seg .cell.on { background: var(--c); }
+
+/* 尋寶畫面 */
+.seek .status.big { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; line-height: 1.5; color: var(--parch); margin: 0.5rem 0 1rem; }
+.seek .near-hint {
+  background: rgba(95, 214, 179, 0.16);
+  border: 2px solid var(--foam);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--foam);
+}
+.seek .arrow-slot { display: flex; justify-content: center; margin: 0.25rem 0 0; }
+/* 羅盤盤面：外圈與箭頭的旋轉靠 inline style 的 transform；一格 0.2 秒的線性過渡讓指針不跳 */
+.dial { width: min(17rem, 78vw, 32vh); aspect-ratio: 1; } /* 矮螢幕上縮小，避免把按鈕擠出第一屏 */
+.dial svg { width: 100%; height: 100%; display: block; }
+.dial .face { fill: #0a1d23; stroke: var(--brass); stroke-width: 8; }
+.dial .face-inner { fill: none; stroke: rgba(255, 255, 255, 0.18); stroke-width: 2; }
+.dial .tick { stroke: rgba(255, 255, 255, 0.55); stroke-width: 2; fill: none; }
+.dial .tick.major { stroke: rgba(255, 255, 255, 0.85); stroke-width: 3; }
+.dial .label {
+  fill: var(--white);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  /* 外圈轉多少，字就反向轉多少，字永遠是正的 */
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(calc(var(--ring-deg, 0deg) * -1));
+  transition: transform 0.2s linear;
+}
+.dial .label.north { fill: var(--lava); }
+.dial .ring, .dial .needle, .dial .labels { transform-origin: 150px 150px; transition: transform 0.2s linear; }
+.dial.instant .ring, .dial.instant .needle, .dial.instant .labels, .dial.instant .label { transition: none; }
+.dial .needle-head { fill: var(--lava); stroke: var(--white); stroke-width: 4; stroke-linejoin: round; }
+.dial .needle-tail { fill: var(--sea-2); stroke: rgba(255, 255, 255, 0.5); stroke-width: 2; stroke-linejoin: round; }
+.dial .hub { fill: var(--brass); stroke: var(--white); stroke-width: 4; }
+/* 沒有朝向資料：盤面變暗（不畫北東南西與箭頭），改看距離數字 */
+.dial.dim { opacity: 0.55; }
+.dial.dim .face { stroke: var(--mist); }
+.seek .readout { text-align: center; margin: 0.25rem 0 0.5rem; line-height: 1.1; }
+.dist-num { font-family: var(--font-display); font-weight: 900; font-size: clamp(3.5rem, 9vh, 4.75rem); letter-spacing: -0.01em; }
+.dist-unit { font-family: var(--font-display); font-weight: 700; font-size: 1.625rem; margin-left: 0.25rem; color: var(--brass); }
+.seek .chip {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 1rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: rgba(95, 214, 179, 0.16);
+  box-shadow: inset 0 0 0 2px rgba(95, 214, 179, 0.5);
+  color: var(--foam);
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+.seek .compass-hint, .seek [data-role="compass-hint"] { text-align: center; }
+/* 定位不準：比「很近了」更醒目 */
+.seek .notice {
+  background: var(--parch);
+  color: var(--lava-ink);
+  font-weight: 700;
+  border: 4px solid var(--lava);
+  padding: 0.5rem 0.9rem;
+  margin-bottom: 0.75rem;
+}
+.btn.manual { margin-top: 0.5rem; }
+
+/* 直接答題清單：每項兩行（寶物名、題目開頭），靠左，長題目折行不撐出橫向捲動 */
+.pick .pick-group .btn.pick-item { text-align: left; overflow-wrap: anywhere; }
+.pick-item .pick-name { display: block; }
+.pick-item .pick-question { display: block; margin-top: 0.15rem; font-size: 1rem; font-weight: 600; }
+
+/* 答題畫面 */
+.arrive-banner {
+  font-family: var(--font-display);
+  background: var(--foam);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+}
+.quest {
+  background: var(--parch);
+  color: var(--ink);
+  border-left: 6px solid var(--brass);
+  border-radius: 12px;
+  padding: 0.5rem 1rem 0.25rem;
+  margin: 0 0 1rem;
+}
+.quest-label {
+  display: inline-block;
+  margin: 0 0 0.25rem;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--brass);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.quiz .question { font-size: 1.375rem; font-weight: 700; line-height: 1.5; margin: 0 0 0.5rem; }
+.quiz .options { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+.quiz .option {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0;
+  border: 3px solid var(--brass);
+  border-radius: 12px;
+  background: var(--sea-2);
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.quiz .option img {
+  display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #061a20;
+  /* 長按圖片會露出網址（stop-NN.jpg）而洩題：圖片不接收觸控，點擊仍由外層按鈕處理 */
+  pointer-events: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
+}
+.opt-tab {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  min-width: 2.5rem;
+  padding: 0 0.6rem;
+  border-radius: 12px;
+  background: var(--brass);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 2.5rem;
+  text-align: center;
+  pointer-events: none;
+}
+.opt-x { display: none; }
+.quiz .option:active:not(:disabled) { border-color: var(--foam); }
+.quiz .option.wrong { cursor: not-allowed; border-color: var(--mist); }
+.quiz .option.wrong img { opacity: 0.4; filter: grayscale(1); }
+.quiz .option.wrong .opt-tab { background: var(--mist); }
+.quiz .option.wrong .opt-x {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.opt-x svg { width: 4.5rem; height: 4.5rem; padding: 0.75rem; border-radius: 50%; background: var(--lava); color: var(--white); }
+.quiz .option.right { border-color: var(--foam); }
+.hint-wrap {
+  background: var(--parch);
+  border: 3px solid var(--lava);
+  border-radius: 12px;
+  padding: 0.5rem 1rem 0.25rem;
+  margin: 0 0 1rem;
+}
+.hint-head { display: flex; align-items: center; gap: 0.4rem; color: var(--lava-ink); font-weight: 800; }
+.hint-head svg { width: 1.5rem; height: 1.5rem; flex: none; }
+.quiz .hint { margin: 0.25rem 0 0.5rem; font-weight: 700; color: var(--ink); }
+
+/* 寶物卡畫面：放射光線背景（靜態）、黃銅邊框的羊皮紙收集卡 */
+.card {
+  background-image: repeating-conic-gradient(from 0deg at 50% 22%, rgba(227, 169, 47, 0.1) 0deg 6deg, transparent 6deg 15deg);
+}
+.reveal-title {
+  font-family: var(--font-display);
+  margin: 0.5rem 0 0.75rem;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--brass);
+}
+.card-frame {
+  background: var(--parch);
+  color: var(--ink);
+  border: 4px solid var(--brass);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 var(--brass-dark), 0 10px 24px rgba(0, 0, 0, 0.35);
+  padding: 0.75rem 0.9rem 0.25rem;
+  margin: 0 0 1.25rem;
+}
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+.card .card-title { margin: 0; color: var(--ink-soft); font-weight: 700; font-size: 1rem; }
+.card .card-count { margin: 0; flex: none; font-family: var(--font-display); font-weight: 900; color: var(--lava-ink); }
+.card h1 { margin: 0.25rem 0 0.6rem; color: var(--ink); font-size: 1.5rem; }
+.card .card-photo { display: block; width: 100%; max-height: 20rem; object-fit: contain; background: #000; border-radius: 10px; margin: 0 0 0.75rem; }
+.card .card-text { font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+.card-layers { margin: 0 0 0.75rem; }
+.card-layers .cell { background: rgba(27, 42, 47, 0.18); }
+.card-layers .cell.on { background: var(--c); box-shadow: inset 0 0 0 1px rgba(27, 42, 47, 0.35); }
+.card .story-fragment {
+  background: var(--parch-2);
+  color: var(--ink);
+  border-left: 6px solid var(--lava);
+  border-radius: 0 10px 10px 0;
+  padding: 0.6rem 0.9rem;
+  margin: 0 0 0.75rem;
+}
+/* 獎勵時刻：卡片進場一次（<= 600 ms）；之後不再有任何動畫 */
+.card-enter { animation: card-in 500ms ease-out backwards; }
+@keyframes card-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-enter { animation: none; }
+  .dial .ring, .dial .needle, .dial .labels, .dial .label { transition: none; }
+}
+
+/* 背包畫面：依地點分組，每組兩欄；手機寬 360–430 px 時每格約 160–200 px，主題文字可維持 18 px */
+.backpack h1 { margin-bottom: 0.25rem; }
+.backpack .strata { margin: 0.5rem 0 0.25rem; }
+.slot-group { margin: 1rem 0 0; }
+.group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+  padding: 0.15rem 0 0.15rem 0.6rem;
+  border-left: 6px solid var(--c);
+}
+.group-head .badge, .group-head .badge-chip {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+}
+.group-head .badge { display: block; object-fit: cover; background: var(--c); }
+.group-head .badge-chip { display: grid; place-items: center; background: var(--c); color: var(--ink); font-size: 1.2rem; font-weight: 900; }
+.group-head h3 { flex: 1; min-width: 0; margin: 0; font-size: 1.125rem; color: var(--parch); overflow-wrap: anywhere; }
+.group-count {
+  flex: none;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--ink);
+  font-size: 1.2rem; /* >= 18.66px 粗體，屬大字：墨色字在界標橘紅上也夠清楚 */
+  font-weight: 800;
+  line-height: 1.7;
+}
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.backpack .slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 3rem;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--parch-2);
+  border-radius: 12px;
+  background: var(--parch);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.backpack .slot.got { border-color: var(--c, var(--brass)); cursor: pointer; }
+.backpack .slot.got:active { background: var(--parch-2); }
+.backpack .slot-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #061a20; }
+.backpack .slot-num {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.35rem;
+  min-width: 2rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--brass);
+  color: var(--ink);
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.6;
+}
+.backpack .slot-topic { display: block; padding: 0.5rem 0.6rem 0.6rem; line-height: 1.4; overflow-wrap: anywhere; }
+.backpack .slot.empty {
+  align-items: center;
+  justify-content: center;
+  min-height: 9rem;
+  border: 2px dashed var(--mist);
+  background: transparent;
+  color: var(--mist);
+}
+.backpack .slot.empty .slot-num { background: transparent; border: 2px solid var(--mist); color: var(--mist); }
+.backpack .slot-unknown svg { width: 2.5rem; height: 2.5rem; display: block; }
+.backpack .reset-note { margin-top: 1.5rem; }
+/* 底部固定操作列：捲到哪裡都按得到 */
+.pack-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  gap: 0.75rem;
+  margin: 1rem -1rem 0;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(11, 42, 51, 0.92), var(--sea) 40%);
+  border-top: 2px solid var(--sea-2);
+}
+.pack-bar .btn { flex: 1; margin: 0; }
+
+/* 故事畫面 */
+.story .complete-note {
+  background: var(--brass);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+}
+.story .story-item {
+  background: var(--parch);
+  color: var(--ink);
+  border-left: 6px solid var(--brass);
+  border-radius: 0 12px 12px 0;
+  padding: 0.75rem 1rem 0.25rem;
+  margin: 0 0 1rem;
+}
+.story .story-item h2 { color: var(--ink); }
+.story .story-item p { white-space: pre-line; }
+
+/* 破關畫面：指針快速轉幾圈、約 3 秒內慢慢停在正北；岩層色帶依路線順序一段一段亮起；
+   約 3.2 秒出現標題、3.6 秒數量、4.2 秒「讀終章」，全長約 5 秒。
+   每個動畫只寫起點、用 backwards（等著開始時先是起點的樣子），終點就是元素本身的樣式：
+   所以 .skip（點了畫面）與「減少動態效果」只要關掉動畫，就是最後的靜止畫面，不靠動畫跑完。 */
+.finale {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: radial-gradient(circle at 50% 34%, rgba(227, 169, 47, 0.16), transparent 62%);
+  -webkit-tap-highlight-color: transparent;
+}
+.finale .dial {
+  width: min(18rem, 74vw, 40vh);
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  box-shadow: 0 0 2.5rem 0.25rem rgba(227, 169, 47, 0.45);
+  animation: finale-glow 0.8s ease-out 3s backwards;
+}
+.finale .dial .needle { animation: finale-needle 3s linear backwards; }
+/* 指針停在正北時壓在「北」字下面：同是熔岩色會看不見，這裡改白字加深色描邊 */
+.finale .dial .label.north { fill: var(--white); stroke: #0a1d23; stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
+.finale .strata { width: min(18rem, 80vw); margin: 0 auto 1.5rem; gap: 8px; }
+.finale .strata-seg .cell {
+  height: 14px;
+  animation: finale-light 0.5s ease-out backwards;
+  animation-delay: calc(0.3s + var(--i, 0) * 0.5s);
+}
+.finale-title {
+  margin: 0 0 0.25rem;
+  font-size: clamp(2.25rem, 10vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--brass);
+  animation: finale-pop 0.5s ease-out 3.2s backwards;
+}
+.finale-count {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--parch);
+  animation: finale-rise 0.4s ease-out 3.6s backwards;
+}
+.finale .btn { max-width: 20rem; margin: 0 auto; animation: finale-rise 0.4s ease-out 4.2s backwards; }
+@keyframes finale-needle {
+  0% { transform: rotate(-1470deg); animation-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1); }
+  76% { transform: rotate(16deg); animation-timing-function: ease-in-out; }
+  89% { transform: rotate(-6deg); animation-timing-function: ease-in-out; }
+  100% { transform: rotate(0deg); }
+}
+@keyframes finale-light { from { background-color: rgba(255, 255, 255, 0.16); } 50% { filter: brightness(1.6); } }
+@keyframes finale-glow { from { box-shadow: 0 0 0 0 rgba(227, 169, 47, 0); } }
+@keyframes finale-pop { from { opacity: 0; visibility: hidden; transform: scale(0.6); } 70% { opacity: 1; transform: scale(1.08); } }
+@keyframes finale-rise { from { opacity: 0; visibility: hidden; transform: translateY(0.75rem); } }
+/* 跳過與減少動態效果：關掉全部動畫（要 !important 才蓋得過上面各元素自己的 animation） */
+.finale.skip, .finale.skip * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .finale, .finale * { animation: none !important; }
+}
+
+/* 出發前檢查頁與說明頁 */
+/* 首頁主視覺：圖的底色與畫面底色略有差異，所以用放射狀遮罩把四周淡出，不會露出方框 */
+.hero-slot:empty { display: none; }
+.hero { display: flex; justify-content: center; margin: 0 0 0.25rem; }
+.hero-art {
+  display: block;
+  width: min(11rem, 52vw);
+  height: auto;
+  aspect-ratio: 1;
+  -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 80%, transparent 100%);
+}
+.hero-svg { width: min(11rem, 52vw); }
+.preflight h2, .help h2 { font-size: 1.25rem; }
+.help ol { padding-left: 1.4rem; }
+.help .panel li::marker { font-weight: 800; color: var(--lava-ink); }
+
+/* 車上路線圖與「下一站」卡片 */
+.route { display: block; width: 100%; height: auto; margin: 0 0 0.75rem; }
+.route .leg { fill: none; stroke: var(--mist); stroke-width: 4; stroke-dasharray: 2 9; stroke-linecap: round; }
+.route .leg.lit { stroke: var(--brass); stroke-dasharray: none; stroke-width: 5; }
+.route .disc { fill: var(--sea); stroke: var(--mist); stroke-width: 4; }
+.route .route-node[data-state="done"] .disc { fill: var(--brass); stroke: var(--brass); }
+.route .route-node[data-state="done"] svg { color: var(--ink); }
+.route .route-node[data-state="next"] .disc { fill: var(--sea-2); stroke: var(--parch); }
+.route .ring-next { fill: none; stroke: var(--lava); stroke-width: 5; }
+.route .route-badge { pointer-events: none; }
+.route .route-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; fill: var(--mist); }
+.route .route-node[data-state="done"] .route-name { fill: var(--brass); }
+.route .route-node[data-state="next"] .route-name { fill: var(--parch); font-weight: 900; font-size: 19px; }
+.route .route-dot { fill: var(--foam); stroke: var(--white); stroke-width: 3; }
+.next-card {
+  display: block;
+  background: var(--parch);
+  color: var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 var(--parch-2);
+  padding: 0.6rem 1rem 0.75rem;
+  margin: 0 0 1rem;
+  line-height: 1.3;
+}
+.next-card span { display: block; }
+.nc-label { font-size: 1rem; font-weight: 800; letter-spacing: 0.06em; color: var(--lava-ink); }
+.nc-site { font-family: var(--font-display); font-size: 1.625rem; font-weight: 900; overflow-wrap: anywhere; }
+.nc-far { font-size: 1.25rem; font-weight: 700; }
+.next-card .nc-dist { display: inline; }
+.hud-label {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  background: var(--lava);
+  color: var(--white);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+}

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大地羅盤 遊戲介面示意</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700&display=swap">
+<style>
+/* 方向：深海藍綠的探險儀表板，羊皮紙色的內容面板，黃銅色的重點；岩層色帶是進度與卡片的共同語言 */
+:root {
+  --sea: #0b2a33;
+  --sea-2: #14414d;
+  --parch: #f4e8c8;
+  --parch-2: #e6d3a0;
+  --brass: #e3a92f;
+  --lava: #e8603a;
+  --foam: #5fd6b3;
+  --ink: #1b2a2f;
+  --font-display: "Chiron GoRound TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e9e3d3; color: var(--ink); font-family: var(--font-body); }
+body { padding: 32px 20px 64px; }
+.wrap { max-width: 1420px; margin: 0 auto; }
+h1 { font-family: var(--font-display); font-weight: 900; font-size: 34px; margin: 0 0 8px; text-wrap: balance; }
+.lead { max-width: 62ch; font-size: 17px; line-height: 1.7; margin: 0 0 28px; }
+.row { display: flex; flex-wrap: wrap; gap: 40px 28px; align-items: flex-start; }
+figure { margin: 0; width: 390px; }
+figcaption { margin-top: 12px; font-size: 15px; line-height: 1.6; max-width: 390px; }
+figcaption b { display: block; font-family: var(--font-display); font-size: 18px; margin-bottom: 2px; }
+
+/* 手機外框 */
+.phone { width: 390px; height: 800px; border-radius: 40px; background: #0a0f11; padding: 9px; box-shadow: 0 18px 40px rgba(20,30,30,.28); }
+.scr {
+  position: relative; height: 100%; border-radius: 32px; overflow: hidden; color: #fff;
+  display: flex; flex-direction: column;
+  background:
+    repeating-radial-gradient(circle at 18% 12%, transparent 0 22px, rgba(255,255,255,.045) 22px 23px),
+    repeating-radial-gradient(circle at 85% 88%, transparent 0 30px, rgba(255,255,255,.04) 30px 31px),
+    linear-gradient(180deg, var(--sea-2), var(--sea) 60%);
+}
+
+/* 頂部儀表 */
+.hud { padding: 18px 18px 10px; }
+.hud-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.where small { display: block; font-size: 13px; letter-spacing: .08em; color: var(--brass); font-weight: 700; }
+.where strong { font-family: var(--font-display); font-weight: 900; font-size: 22px; line-height: 1.25; }
+.count { font-family: var(--font-display); font-weight: 900; font-size: 22px; background: var(--brass); color: var(--ink); border-radius: 14px; padding: 4px 12px; white-space: nowrap; }
+.count small { font-size: 13px; font-weight: 700; }
+
+/* 岩層進度條：20 格，依五個地點分段 */
+.strata { display: flex; gap: 6px; margin-top: 12px; }
+.strata span { display: flex; gap: 2px; flex: var(--n) 0 0; }
+.strata i { flex: 1; height: 10px; border-radius: 2px; background: rgba(255,255,255,.14); }
+.strata i.on { background: var(--c); }
+.strata span:nth-child(1) { --c: #e3a92f; }
+.strata span:nth-child(2) { --c: #e8603a; }
+.strata span:nth-child(3) { --c: #5fd6b3; }
+.strata span:nth-child(4) { --c: #8fb8ff; }
+.strata span:nth-child(5) { --c: #d9a3ff; }
+
+/* 按鈕 */
+.actions { margin-top: auto; padding: 14px 18px calc(22px); display: grid; gap: 10px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; width: 100%; padding: 10px 16px; border: 0; border-radius: 18px; font: 700 19px/1.3 var(--font-display); cursor: pointer; }
+.btn svg { width: 24px; height: 24px; flex: none; }
+.btn.main { background: var(--lava); color: #fff; box-shadow: 0 5px 0 #a8401f; }
+.btn.go { background: var(--brass); color: var(--ink); box-shadow: 0 5px 0 #a87a16; }
+.btn.ghost { background: rgba(255,255,255,.10); color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.28); }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* 1 羅盤 */
+.dial-wrap { display: grid; place-items: center; padding-top: 4px; }
+.dial { width: 300px; height: 300px; }
+.dial .needle { transform-origin: 150px 150px; transform: rotate(38deg); }
+.readout { text-align: center; margin-top: -2px; }
+.readout .num { font-family: var(--font-display); font-weight: 900; font-size: 76px; line-height: 1; letter-spacing: -.01em; }
+.readout .unit { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin-left: 6px; color: var(--brass); }
+.chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 16px; background: rgba(95,214,179,.16); color: var(--foam); box-shadow: inset 0 0 0 2px rgba(95,214,179,.5); }
+.chip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--foam); }
+
+/* 2 路線 */
+.route { flex: 1; position: relative; margin: 6px 18px 0; }
+.route svg { width: 100%; height: 100%; display: block; }
+.next-card { margin: 0 18px; background: var(--parch); color: var(--ink); border-radius: 20px; padding: 14px 16px; box-shadow: 0 5px 0 var(--parch-2); }
+.next-card small { font-weight: 700; color: #8a5a00; font-size: 14px; letter-spacing: .06em; }
+.next-card strong { display: block; font-family: var(--font-display); font-weight: 900; font-size: 26px; line-height: 1.3; }
+.next-card span { font-size: 18px; font-weight: 700; }
+
+/* 3 答題 */
+.banner { margin: 2px 18px 0; display: flex; align-items: center; gap: 10px; background: rgba(95,214,179,.18); box-shadow: inset 0 0 0 2px var(--foam); border-radius: 16px; padding: 8px 14px; font: 900 20px/1.3 var(--font-display); color: var(--foam); }
+.banner svg { width: 26px; height: 26px; }
+.quest { margin: 12px 18px 0; background: var(--parch); color: var(--ink); border-radius: 20px; padding: 14px 16px 16px; box-shadow: 0 5px 0 var(--parch-2); }
+.quest small { display: block; font-weight: 700; font-size: 14px; color: #8a5a00; letter-spacing: .06em; margin-bottom: 2px; }
+.quest p { margin: 0; font: 700 21px/1.5 var(--font-display); }
+.opts { margin: 14px 18px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.opt { position: relative; border: 0; padding: 0; border-radius: 16px; overflow: hidden; background: #08161b; box-shadow: inset 0 0 0 3px rgba(255,255,255,.28); cursor: pointer; }
+.opt img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #08161b; }
+.opt .tab { position: absolute; left: 0; top: 0; min-width: 34px; padding: 2px 8px; border-radius: 0 0 14px 0; background: var(--brass); color: var(--ink); font: 900 20px/1.4 var(--font-display); text-align: center; }
+.opt.wrong { filter: grayscale(1); opacity: .45; box-shadow: inset 0 0 0 3px var(--lava); }
+.opt.wrong .tab { background: var(--lava); color: #fff; }
+.opt .mark { position: absolute; inset: 0; display: none; place-items: center; }
+.opt.wrong .mark { display: grid; }
+.opt .mark svg { width: 44px; height: 44px; }
+.hint { margin: 14px 18px 0; display: flex; gap: 12px; align-items: flex-start; background: #fff2d6; color: var(--ink); border-radius: 18px; padding: 12px 14px; font-weight: 700; font-size: 17px; line-height: 1.55; box-shadow: 0 4px 0 #d9b873; }
+.hint svg { width: 28px; height: 28px; flex: none; color: #b36b00; }
+
+/* 4 寶物卡 */
+.reveal { background:
+  repeating-conic-gradient(from 0deg at 50% 38%, rgba(227,169,47,.20) 0 6deg, transparent 6deg 15deg),
+  radial-gradient(circle at 50% 38%, var(--sea-2), var(--sea) 70%); }
+.reveal-top { text-align: center; padding: 20px 18px 0; font: 900 24px/1.3 var(--font-display); color: var(--brass); letter-spacing: .04em; }
+.card { position: relative; margin: 14px 26px 0; background: var(--parch); color: var(--ink); border-radius: 22px; padding: 12px; box-shadow: 0 0 0 5px var(--brass), 0 0 0 8px #8a5a00, 0 16px 28px rgba(0,0,0,.45); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 8px; font-weight: 700; font-size: 14px; color: #6b4a00; }
+.card-head b { background: var(--ink); color: var(--brass); border-radius: 999px; padding: 1px 10px; font-family: var(--font-display); }
+.card-photo { display: block; width: 100%; height: 232px; object-fit: contain; background: #0b161a; border-radius: 12px; }
+.card h2 { margin: 10px 4px 4px; font: 900 30px/1.2 var(--font-display); }
+.card p { margin: 0 4px; font-size: 16px; line-height: 1.55; font-weight: 500; }
+.layers { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 10px 4px 8px; }
+.layers i { flex: 1; }
+.card .tale { margin: 0 4px; font-size: 14px; line-height: 1.55; color: #5a4a2a; }
+
+/* 5 背包 */
+.pack-head { padding: 18px 18px 6px; display: flex; align-items: flex-end; justify-content: space-between; }
+.pack-head h2 { margin: 0; font: 900 28px/1.2 var(--font-display); }
+.grp { margin: 8px 18px 0; }
+.grp h3 { margin: 0 0 5px; display: flex; justify-content: space-between; font: 700 14px/1.4 var(--font-body); color: var(--c); letter-spacing: .04em; }
+.grp h3 span { color: rgba(255,255,255,.6); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.tile { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 2px rgba(255,255,255,.14); display: grid; place-items: center; }
+.tile.got { box-shadow: 0 0 0 3px var(--c); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile b { position: absolute; left: 3px; top: 3px; min-width: 24px; text-align: center; font: 900 14px/1.5 var(--font-display); background: var(--c); color: var(--ink); border-radius: 8px; padding: 0 5px; }
+.tile.lock b { background: rgba(255,255,255,.18); color: #fff; }
+.tile svg { width: 26px; height: 26px; color: rgba(255,255,255,.4); }
+.bar { margin-top: auto; padding: 12px 18px 20px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.35)); }
+.bar .btn { min-height: 54px; font-size: 18px; }
+
+.notes { margin-top: 44px; max-width: 70ch; font-size: 16px; line-height: 1.75; }
+.notes h2 { font-family: var(--font-display); font-size: 22px; margin: 0 0 8px; }
+.notes li { margin-bottom: 6px; }
+@media (max-width: 480px) { figure, .phone { width: 100%; } .phone { height: auto; aspect-ratio: 390 / 800; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/><rect x="4" y="7" width="16" height="14" rx="3"/><path d="M9 13h6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></symbol>
+  <symbol id="i-aim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7"/></symbol>
+</svg>
+
+<div class="wrap">
+  <h1>大地羅盤　遊戲介面示意</h1>
+  <p class="lead">九年級學生拿著手機走海岸，所以這一版把「找點」變成探險隊的儀表板：深色底配亮色大字，戶外反光也看得清楚；每走完一個定點，頂端的岩層色帶就多一格；答對後寶物卡像收集卡一樣翻開。以下五個畫面都用目前真實的定點資料與現場照片排版，只是示意，還沒有改任何程式。</p>
+
+  <div class="row">
+
+    <!-- 1 羅盤 -->
+    <figure>
+      <div class="phone"><div class="scr">
+        <div class="hud">
+          <div class="hud-top">
+            <div class="where"><small>北關海潮公園</small><strong>尋寶 3</strong></div>
+            <div class="count">2<small> / 20</small></div>
+          </div>
+          <div class="strata" aria-label="已收集 2 / 20">
+            <span style="--n:8"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span style="--n:4"><i></i><i></i><i></i><i></i></span>
+            <span style="--n:3"><i></i><i></i><i></i></span>
+            <span style="--n:2"><i></i><i></i></span>
+            <span style="--n:3"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <div class="dial-wrap">
+          <svg class="dial" viewBox="0 0 300 300" role="img" aria-label="羅盤，箭頭指向目標方向">
+            <circle cx="150" cy="150" r="144" fill="#0a1d23" stroke="#e3a92f" stroke-width="8"/>
+            <circle cx="150" cy="150" r="128" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+            <g stroke="rgba(255,255,255,.55)" stroke-width="2">
+              <path d="M150 24v14M150 262v14M24 150h14M262 150h14"/>
+              <path d="M150 24v14" transform="rotate(30 150 150)"/><path d="M150 24v14" transform="rotate(60 150 150)"/>
+              <path d="M150 24v14" transform="rotate(120 150 150)"/><path d="M150 24v14" transform="rotate(150 150 150)"/>
+              <path d="M150 24v14" transform="rotate(210 150 150)"/><path d="M150 24v14" transform="rotate(240 150 150)"/>
+              <path d="M150 24v14" transform="rotate(300 150 150)"/><path d="M150 24v14" transform="rotate(330 150 150)"/>
+            </g>
+            <g font-family="Chiron GoRound TC, Noto Sans TC, sans-serif" font-weight="900" font-size="22" text-anchor="middle" fill="#fff">
+              <text x="150" y="68" fill="#e8603a">北</text><text x="236" y="158">東</text><text x="150" y="246">南</text><text x="64" y="158">西</text>
+            </g>
+            <g class="needle">
+              <path d="M150 38 L170 150 L150 138 L130 150 Z" fill="#e8603a" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M150 262 L162 160 L150 168 L138 160 Z" fill="#14414d" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+            <circle cx="150" cy="150" r="13" fill="#e3a92f" stroke="#fff" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="readout">
+          <div><span class="num">120</span><span class="unit">公尺</span></div>
+          <div class="chip">往箭頭方向走，快到了</div>
+        </div>
+        <div class="actions">
+          <button class="btn main" type="button"><svg><use href="#i-aim"/></svg>直接答題</button>
+          <button class="btn ghost" type="button"><svg><use href="#i-pin"/></svg>在 Google 地圖看位置</button>
+        </div>
+      </div></div>
+      <figcaption><b>1　尋寶羅盤</b>距離是整個畫面最大的字，箭頭像遊戲裡的任務指標。學生只要看「箭頭、數字」就夠了，不用讀句子。</figcaption>
+    </figure>
+
+    <!-- 2 車上 -->
+    <figure>
+      <div class="phone"><div class="scr">
+        <div class="hud">
+          <div class="hud-top">
+            <div class="where"><small>前往下一站</small><strong>東北角海岸線</strong></div>
+            <div class="count">4<small> / 20</small></div>
+          </div>
+          <div class="strata">
+            <span style="--n:8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+            <span style="--n:4"><i></i><i></i><i></i><i></i></span>
+            <span style="--n:3"><i></i><i></i><i></i></span>
+            <span style="--n:2"><i></i><i></i></span>
+            <span style="--n:3"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <div class="route">
+          <svg viewBox="0 0 354 360" role="img" aria-label="路線圖：北關、界標、萊萊、卯澳、龍洞，目前在北關到界標之間">
+            <path d="M60 36 C 250 40, 290 90, 200 120 S 60 150, 120 190 S 280 220, 220 255 S 110 290, 250 330" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M60 36 C 250 40, 290 90, 200 120" fill="none" stroke="#e3a92f" stroke-width="14" stroke-linecap="round"/>
+            <path d="M60 36 C 250 40, 290 90, 200 120 S 60 150, 120 190 S 280 220, 220 255 S 110 290, 250 330" fill="none" stroke="#0b2a33" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+            <g font-family="Chiron GoRound TC, Noto Sans TC, sans-serif" font-weight="700" font-size="17" fill="#fff">
+              <circle cx="60" cy="36" r="15" fill="#e3a92f" stroke="#fff" stroke-width="4"/><use href="#i-check" x="49" y="25" width="22" height="22" color="#1b2a2f"/>
+              <text x="34" y="74">北關海潮公園</text>
+              <circle cx="200" cy="120" r="15" fill="#0b2a33" stroke="#e8603a" stroke-width="5"/>
+              <circle cx="200" cy="120" r="25" fill="none" stroke="#e8603a" stroke-width="3" opacity=".5"/>
+              <text x="226" y="126" fill="#fff">界標潛點</text>
+              <circle cx="120" cy="190" r="13" fill="#0b2a33" stroke="rgba(255,255,255,.5)" stroke-width="4"/>
+              <text x="144" y="196" fill="rgba(255,255,255,.75)">萊萊秘境</text>
+              <circle cx="220" cy="255" r="13" fill="#0b2a33" stroke="rgba(255,255,255,.5)" stroke-width="4"/>
+              <text x="40" y="261" fill="rgba(255,255,255,.75)">卯澳漁港</text>
+              <circle cx="250" cy="330" r="13" fill="#0b2a33" stroke="rgba(255,255,255,.5)" stroke-width="4"/>
+              <text x="126" y="336" fill="rgba(255,255,255,.75)">龍洞</text>
+            </g>
+            <g transform="translate(252 86)"><circle r="12" fill="#5fd6b3" stroke="#fff" stroke-width="4"/></g>
+          </svg>
+        </div>
+        <div class="next-card">
+          <small>下一站</small>
+          <strong>界標潛點</strong>
+          <span>還有約 12.4 公里</span>
+        </div>
+        <div class="actions">
+          <div class="row2">
+            <button class="btn go" type="button"><svg><use href="#i-book"/></svg>讀故事</button>
+            <button class="btn ghost" type="button"><svg><use href="#i-bag"/></svg>背包</button>
+          </div>
+        </div>
+      </div></div>
+      <figcaption><b>2　車上路線</b>五個地點變成一條探險路線，已完成的亮黃色，下一站閃紅圈。坐車這段只放「讀故事」與「背包」，不放需要盯著看的東西。</figcaption>
+    </figure>
+
+    <!-- 3 答題 -->
+    <figure>
+      <div class="phone"><div class="scr">
+        <div class="hud">
+          <div class="hud-top">
+            <div class="where"><small>北關海潮公園</small><strong>尋寶 1</strong></div>
+            <div class="count">0<small> / 20</small></div>
+          </div>
+        </div>
+        <div class="banner"><svg><use href="#i-pin"/></svg>到了！抬頭看看四周</div>
+        <div class="quest">
+          <small>任務</small>
+          <p>哪一個地點附近可以發現生物風化？</p>
+        </div>
+        <div class="opts">
+          <button class="opt" type="button" aria-label="選項 A"><span class="tab">A</span><img src="img/stop-10.jpg" alt=""><span class="mark"></span></button>
+          <button class="opt wrong" type="button" aria-label="選項 B，已答錯" disabled><span class="tab">B</span><img src="img/stop-11.jpg" alt=""><span class="mark"><svg style="color:#fff"><use href="#i-x"/></svg></span></button>
+          <button class="opt" type="button" aria-label="選項 C"><span class="tab">C</span><img src="img/stop-01.jpg" alt=""><span class="mark"></span></button>
+        </div>
+        <div class="hint"><svg><use href="#i-bulb"/></svg><span>再想想：看看植物或其他生物，有沒有正在讓岩石裂開、變鬆。</span></div>
+        <div class="actions"><button class="btn ghost" type="button"><svg><use href="#i-back"/></svg>回到羅盤</button></div>
+      </div></div>
+      <figcaption><b>3　到達與答題</b>三張選項照片排成一列，字母標籤很大；答錯的那張變灰、打紅叉，提示像「遊戲提示」彈在下面。照片維持不裁切。</figcaption>
+    </figure>
+
+    <!-- 4 寶物卡 -->
+    <figure>
+      <div class="phone"><div class="scr reveal">
+        <div class="reveal-top">獲得寶物！</div>
+        <div class="card">
+          <div class="card-head"><span>北關海潮公園　尋寶 1</span><b>1 / 20</b></div>
+          <img class="card-photo" src="img/stop-01.jpg" alt="生物風化的現場照片">
+          <h2>生物風化</h2>
+          <p>植物的根伸進岩縫慢慢長大，把岩石撐開，這是生物風化。</p>
+          <div class="layers" aria-hidden="true"><i style="background:#e3a92f"></i><i style="background:#c9822a"></i><i style="background:#8a5a2b"></i><i style="background:#5a4a2a"></i><i style="background:#b5653a"></i></div>
+          <div class="tale">羅盤的指針輕輕動了一下。</div>
+        </div>
+        <div class="actions"><button class="btn main" type="button"><svg><use href="#i-bag"/></svg>收進背包</button></div>
+      </div></div>
+      <figcaption><b>4　寶物卡揭曉</b>全遊戲最「驚喜」的一刻：放射光線、黃銅邊框，卡片底部的色帶是岩層。教師版主題名稱到這裡才出現，現場不洩題。</figcaption>
+    </figure>
+
+    <!-- 5 背包 -->
+    <figure>
+      <div class="phone"><div class="scr">
+        <div class="pack-head">
+          <h2>背包</h2>
+          <div class="count">6<small> / 20</small></div>
+        </div>
+        <div class="grp" style="--c:#e3a92f">
+          <h3>北關海潮公園<span>6 / 8</span></h3>
+          <div class="tiles">
+            <div class="tile got" style="--c:#e3a92f"><img src="img/stop-01.jpg" alt=""><b>1</b></div>
+            <div class="tile got" style="--c:#e3a92f"><img src="img/stop-02.jpg" alt=""><b>2</b></div>
+            <div class="tile got" style="--c:#e3a92f"><img src="img/stop-03.jpg" alt=""><b>3</b></div>
+            <div class="tile got" style="--c:#e3a92f"><img src="img/stop-04.jpg" alt=""><b>4</b></div>
+            <div class="tile got" style="--c:#e3a92f"><img src="img/stop-05.jpg" alt=""><b>5</b></div>
+            <div class="tile got" style="--c:#e3a92f"><img src="img/stop-06.jpg" alt=""><b>6</b></div>
+            <div class="tile lock" style="--c:#e3a92f"><b>7</b><svg><use href="#i-lock"/></svg></div>
+            <div class="tile lock" style="--c:#e3a92f"><b>8</b><svg><use href="#i-lock"/></svg></div>
+          </div>
+        </div>
+        <div class="grp" style="--c:#e8603a">
+          <h3>界標潛點<span>0 / 4</span></h3>
+          <div class="tiles">
+            <div class="tile lock"><b>9</b><svg><use href="#i-lock"/></svg></div><div class="tile lock"><b>10</b><svg><use href="#i-lock"/></svg></div>
+            <div class="tile lock"><b>11</b><svg><use href="#i-lock"/></svg></div><div class="tile lock"><b>12</b><svg><use href="#i-lock"/></svg></div>
+          </div>
+        </div>
+        <div class="grp" style="--c:#5fd6b3">
+          <h3>萊萊秘境<span>0 / 3</span></h3>
+          <div class="tiles">
+            <div class="tile lock"><b>13</b><svg><use href="#i-lock"/></svg></div><div class="tile lock"><b>14</b><svg><use href="#i-lock"/></svg></div><div class="tile lock"><b>15</b><svg><use href="#i-lock"/></svg></div>
+          </div>
+        </div>
+        <div class="grp" style="--c:#8fb8ff">
+          <h3>卯澳漁港<span>0 / 2</span></h3>
+          <div class="tiles">
+            <div class="tile lock"><b>16</b><svg><use href="#i-lock"/></svg></div><div class="tile lock"><b>17</b><svg><use href="#i-lock"/></svg></div>
+          </div>
+        </div>
+        <div class="grp" style="--c:#d9a3ff">
+          <h3>龍洞<span>0 / 3</span></h3>
+          <div class="tiles">
+            <div class="tile lock"><b>18</b><svg><use href="#i-lock"/></svg></div><div class="tile lock"><b>19</b><svg><use href="#i-lock"/></svg></div><div class="tile lock"><b>20</b><svg><use href="#i-lock"/></svg></div>
+          </div>
+        </div>
+        <div class="bar">
+          <button class="btn go" type="button"><svg><use href="#i-aim"/></svg>繼續尋寶</button>
+          <button class="btn ghost" type="button"><svg><use href="#i-book"/></svg>故事</button>
+        </div>
+      </div></div>
+      <figcaption><b>5　背包</b>20 格依五個地點分組，每個地點有自己的顏色，跟頂端岩層色帶對應。沒拿到的上鎖，只露出號碼。原本的「回找點」在這裡改成「繼續尋寶」。</figcaption>
+    </figure>
+
+  </div>
+
+  <div class="notes">
+    <h2>想請你決定的事</h2>
+    <ul>
+      <li><b>整體方向</b>：深海藍綠底、黃銅色重點、岩層色帶，這個方向可以嗎？想要更明亮卡通，或更像寶可夢的圓潤風格，我再做另一版比較。</li>
+      <li><b>「回找點」</b>：「找點」是我當時為了簡短自己取的說法，不是正式用語，也偏大陸口氣。這版統一改成「繼續尋寶」（背包、故事畫面的返回鍵）。</li>
+      <li><b>離線字型</b>：這份示意用網路字型。正式網頁必須離線，字型要挑出用到的字、做成小檔放進專案（約幾百 KB），不能連網載入。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

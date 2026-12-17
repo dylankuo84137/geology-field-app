@@ -1,0 +1,218 @@
+/* 探險隊儀表板：深海藍綠底、羊皮紙面板、黃銅重點、岩層色帶。
+   不放校名、不用表情符號、不載入任何外部資源。各畫面的版面在 screens.css。 */
+:root {
+  --sea: #0b2a33;
+  --sea-2: #14414d;
+  --parch: #f4e8c8;
+  --parch-2: #e6d3a0;
+  --brass: #e3a92f;
+  --lava: #e8603a;
+  --foam: #5fd6b3;
+  --ink: #1b2a2f;
+  --white: #ffffff;
+  /* 輔助色：保證文字對比（見 tests/contrast.test.mjs） */
+  --mist: #b8d0d4;      /* 深色底上的次要字 */
+  --ink-soft: #46575b;  /* 羊皮紙上的次要字 */
+  --lava-ink: #9c3513;  /* 羊皮紙上的警示字 */
+  --lava-soft: #ff9b7d; /* 深色底上的危險鈕字 */
+  --ok-ink: #0b6b52;    /* 羊皮紙上的成功字 */
+  --brass-dark: #8a5d0b; /* 按鈕下緣的「厚度」 */
+  --lava-dark: #9c3513;
+  /* 五個地點的代表色（顏色之外一律另有文字或編號） */
+  --site-beiguan: #e3a92f;
+  --site-jiebiao: #e8603a;
+  --site-laila: #5fd6b3;
+  --site-maoao: #8fb8ff;
+  --site-longdong: #d9a3ff;
+  --font-body: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  /* 標題、按鈕、大數字用圓體顯示字型；內文維持系統字型。子集裡沒有的字會自動換成後面的系統字型 */
+  --font-display: "Geo Display", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+@font-face {
+  font-family: "Geo Display";
+  src: url("../fonts/display-subset.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--sea);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--parch);
+  font-family: var(--font-body);
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.7;
+  /* 靜態等高線加底色漸層，不用圖檔、不動 */
+  background-color: var(--sea);
+  background-image:
+    repeating-radial-gradient(circle at 15% 8%, transparent 0 26px, rgba(95, 214, 179, 0.07) 26px 28px),
+    repeating-radial-gradient(circle at 90% 60%, transparent 0 34px, rgba(227, 169, 47, 0.05) 34px 36px),
+    linear-gradient(180deg, var(--sea-2) 0%, var(--sea) 55%);
+}
+
+#app { min-height: 100vh; }
+
+.screen {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1rem 1rem calc(2rem + env(safe-area-inset-bottom));
+}
+
+h1, h2, h3, .btn { font-family: var(--font-display); }
+h1 { font-size: 1.75rem; line-height: 1.3; margin: 0.5rem 0 1rem; color: var(--parch); }
+h2 { font-size: 1.375rem; line-height: 1.4; margin: 0 0 0.5rem; color: var(--parch); }
+h3 { font-size: 1.125rem; margin: 1rem 0 0.25rem; }
+p { margin: 0 0 0.75rem; }
+ol, ul { margin: 0 0 0.75rem; padding-left: 1.5rem; }
+li { margin-bottom: 0.4rem; }
+
+/* 羊皮紙面板：裡面的字一律是墨色 */
+.panel {
+  background: var(--parch);
+  color: var(--ink);
+  border: 2px solid var(--parch-2);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.panel h1, .panel h2, .panel h3 { color: var(--ink); }
+/* 狀態膠囊：顏色之外文字一律還在（ok 海沫綠、warn 熔岩） */
+.panel .status { margin: 0; }
+.panel .status.ok,
+.panel .status.warn {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 14px;
+  font-weight: 800;
+}
+.panel .status.ok { background: var(--foam); color: var(--ink); }
+.panel .status.warn { background: var(--lava-ink); color: var(--white); }
+.panel .muted, .panel p.muted { color: var(--ink-soft); margin: 0.25rem 0 0; }
+.panel .update { margin-top: 0.75rem; }
+.muted { color: var(--mist); }
+
+/* 內建瀏覽器警告：全頁最醒目（熔岩粗框、大字） */
+.warning {
+  background: var(--parch);
+  color: var(--ink);
+  border: 5px solid var(--lava);
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px rgba(232, 96, 58, 0.35);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.warning .warning-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 0 0 0.5rem;
+  color: var(--lava-ink);
+}
+.warning p:last-child { margin-bottom: 0; }
+
+.notice {
+  background: var(--parch-2);
+  color: var(--ink);
+  border: 2px solid var(--brass);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+/* 按鈕：最小高度 56 px、下緣有「厚度」；預設黃銅 */
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  margin: 0 0 0.9rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--brass);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--brass-dark);
+  font-family: var(--font-display);
+  font-size: 1.25rem; /* 20px 粗體，屬大字 */
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--brass-dark); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+/* 主要行動（熔岩）；「直接答題」沿用 .manual */
+.btn.main, .btn.manual {
+  background: var(--lava);
+  color: var(--white);
+  box-shadow: 0 4px 0 var(--lava-dark);
+}
+.btn.main:active:not(:disabled), .btn.manual:active:not(:disabled) { box-shadow: 0 2px 0 var(--lava-dark); }
+
+/* 其餘：透明框 */
+.btn.secondary {
+  background: transparent;
+  color: var(--parch);
+  border: 2px solid var(--parch);
+  box-shadow: none;
+}
+.btn.secondary:active:not(:disabled) { background: rgba(244, 232, 200, 0.14); transform: none; }
+
+.btn.danger {
+  background: transparent;
+  color: var(--lava-soft);
+  border: 2px solid var(--lava-soft);
+  box-shadow: none;
+}
+.btn.danger:active:not(:disabled) { background: rgba(255, 155, 125, 0.16); transform: none; }
+
+a { color: var(--brass); }
+.link-row { display: block; min-height: 3rem; padding: 0.6rem 0; }
+
+.error {
+  background: var(--parch);
+  color: var(--ink);
+  border: 4px solid var(--lava);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem;
+}
+.noscript { padding: 1rem; }
+
+/* 視覺隱藏，但讀屏軟體與 textContent 仍讀得到 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] { display: none !important; }
+
+/* 羊皮紙面板裡的次要按鈕要用墨色，否則和底色同色看不見 */
+.panel .btn.secondary { color: var(--ink); border-color: var(--ink); }
+.panel .btn.secondary:active:not(:disabled) { background: rgba(27, 42, 47, 0.1); }
+.panel a { color: var(--lava-ink); }

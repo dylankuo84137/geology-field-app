@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+
+# 各畫面截圖（scripts/shoot-screens.mjs 產生，給老師過目用，不進版本庫）
+docs/screenshots/
+__pycache__/
+*.pyc

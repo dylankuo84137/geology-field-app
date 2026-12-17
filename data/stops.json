@@ -1,0 +1,494 @@
+{
+  "settings": {
+    "arriveMeters": 5,
+    "nearHintMeters": 10,
+    "travelModeMeters": 800,
+    "poorAccuracyMeters": 25,
+    "travelUpdateSeconds": 60,
+    "retargetMarginMeters": 8
+  },
+  "story": {
+    "opening": "傳說東北角的海岸藏著一只大地羅盤，它靠著岩石、海浪與斷層的記憶指出方向。不知從哪一天起，羅盤的指針開始亂轉，大地的記憶散落成 20 項寶物，藏在海岸各處。你們就是這一次的探險隊：走到每個定點，抬頭看清眼前的岩石，認出寶物，把它收進背包。20 項寶物找齊，羅盤就能重新校準。",
+    "ending": "最後一項寶物放進背包的那一刻，羅盤的指針慢慢停了下來，穩穩指向北方。原來羅盤需要的不只是寶物，還有一雙雙願意抬頭觀察的眼睛。海浪還在拍打岩岸，大地的故事也還在繼續寫。下次走到海邊，記得再看一眼腳下的石頭。"
+  },
+  "sites": [
+    {
+      "id": "beiguan",
+      "name": "北關海潮公園",
+      "chapter": "第一站是北關。這裡的岩層像一疊斜放的書，被海浪和雨水讀了很久很久。羅盤在這裡掉了八項寶物，有的藏在岩縫裡，有的藏在海邊的洞中。下車後先別急著看手機，先看看岩層往哪個方向傾斜。",
+      "completeText": "北關的寶物到齊了，遠方海上的龜山島，像在送探險隊上車。"
+    },
+    {
+      "id": "jiebiao",
+      "name": "界標潛點",
+      "chapter": "車子往北開，下一站是界標。這裡的岩石記得大地的移動：斷層會把岩層推高、拉低，或往旁邊錯開。這裡的四項寶物大多和斷層有關，走在海邊平台上請放慢腳步，也留意腳下的岩層有沒有被切斷。",
+      "completeText": "界標的寶物到齊了，探險隊回到車上，羅盤又穩了一些。"
+    },
+    {
+      "id": "laila",
+      "name": "萊萊秘境",
+      "chapter": "萊萊的海岸鋪滿大大小小的岩塊，有的和周圍的岩層長得不一樣，有的表面布滿小洞。這裡藏著三項寶物，每一項都要靠近看才認得出來。羅盤的指針在這裡輕輕顫了一下，好像認得這些石頭。",
+      "completeText": "萊萊的寶物到齊了。"
+    },
+    {
+      "id": "maoao",
+      "name": "卯澳漁港",
+      "chapter": "卯澳是一個安靜的漁村。探險隊在這裡補給、吃午餐，也看看海灣的形狀。羅盤說：認識大地，也要認識住在大地上的人。"
+    },
+    {
+      "id": "longdong",
+      "name": "龍洞",
+      "chapter": "最後一站是龍洞。這裡的岩壁又高又硬，攀岩的人就靠著它的裂縫往上爬。最後三項寶物藏在這些岩壁上，找齊之後，羅盤就能完成校準。"
+    }
+  ],
+  "photoPool": [
+    {
+      "photo": "pool-01.jpg",
+      "phenomena": [
+        "一線天",
+        "節理"
+      ]
+    },
+    {
+      "photo": "pool-02.jpg",
+      "phenomena": [
+        "單面山",
+        "傾斜岩層"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": 1,
+      "siteId": "beiguan",
+      "studentName": "尋寶 1",
+      "topic": "北海岸＆龜山島地圖前－生物風化",
+      "lat": 24.910519,
+      "lng": 121.876436,
+      "photo": "stop-01.jpg",
+      "phenomena": [
+        "生物風化"
+      ],
+      "question": "哪一個地點附近可以發現生物風化",
+      "distractors": [
+        "stop-10.jpg",
+        "stop-11.jpg"
+      ],
+      "hint": "看看植物或其他生物，有沒有正在讓岩石裂開、變鬆。",
+      "cardText": "植物的根伸進岩縫慢慢長大，把岩石撐開，這是生物風化。",
+      "storyFragment": "第一項寶物是「根的力量」：最柔軟的植物，也能慢慢撬開堅硬的岩石。羅盤的指針輕輕動了一下。",
+      "status": "approved"
+    },
+    {
+      "id": 2,
+      "siteId": "beiguan",
+      "studentName": "尋寶 2",
+      "topic": "入口－單面山",
+      "lat": 24.913572,
+      "lng": 121.878642,
+      "photo": "stop-02.jpg",
+      "phenomena": [
+        "單面山"
+      ],
+      "question": "找出有單面山的那張",
+      "distractors": [
+        "stop-05.jpg",
+        "stop-14.jpg"
+      ],
+      "hint": "抬頭比一比山的兩側，坡度一樣嗎？",
+      "cardText": "傾斜岩層受侵蝕，一側成陡崖、一側成緩坡，就是單面山。",
+      "storyFragment": "第二項寶物是一座只有一面陡峭的山。羅盤記下了岩層傾斜的方向。",
+      "status": "approved"
+    },
+    {
+      "id": 3,
+      "siteId": "beiguan",
+      "studentName": "尋寶 3",
+      "topic": "土地公廟正前方",
+      "lat": 24.910828,
+      "lng": 121.877364,
+      "photo": "stop-03.jpg",
+      "phenomena": [
+        "海蝕柱"
+      ],
+      "question": "找出有海蝕柱的那張",
+      "distractors": [
+        "stop-06.jpg",
+        "stop-07.jpg"
+      ],
+      "hint": "望向海面，找找有沒有離開岸邊、獨自留在海中的岩石。",
+      "cardText": "海浪從兩側侵蝕岬角，留下孤立在海中的岩柱，叫海蝕柱。",
+      "storyFragment": "第三項寶物是一塊站在海裡的岩石。它曾經和陸地連在一起，海浪花了很長的時間才把它分開。",
+      "status": "approved"
+    },
+    {
+      "id": 4,
+      "siteId": "beiguan",
+      "studentName": "尋寶 4",
+      "topic": "土地公廟海蝕洞",
+      "lat": 24.910922,
+      "lng": 121.877344,
+      "photo": "stop-04.jpg",
+      "phenomena": [
+        "海蝕洞"
+      ],
+      "question": "找出有海蝕洞的那張",
+      "distractors": [
+        "stop-17.jpg",
+        "pool-02.jpg"
+      ],
+      "hint": "找找看，哪裡的岩壁被掏出一個人走得進去的空間。",
+      "cardText": "海浪長期沖打岩壁較軟弱的地方，掏出洞穴，就是海蝕洞。",
+      "storyFragment": "第四項寶物藏在洞裡。洞裡有人供奉著神明，探險隊放輕腳步，安靜地看完再離開。",
+      "status": "approved"
+    },
+    {
+      "id": 5,
+      "siteId": "beiguan",
+      "studentName": "尋寶 5",
+      "topic": "一線天的位置",
+      "lat": 24.911147,
+      "lng": 121.877211,
+      "photo": "stop-05.jpg",
+      "phenomena": [
+        "一線天",
+        "節理"
+      ],
+      "question": "找出岩石沿著裂縫被侵蝕成窄通道（一線天）的那張",
+      "distractors": [
+        "stop-03.jpg",
+        "stop-08.jpg"
+      ],
+      "hint": "抬頭看兩側的岩壁，它們的形狀能不能拼回在一起？",
+      "cardText": "岩石沿著節理裂開，再經長期侵蝕加寬，就成了一線天。",
+      "storyFragment": "第五項寶物是一道光。從窄窄的岩縫往上看，天空只剩下一條線。",
+      "status": "approved"
+    },
+    {
+      "id": 6,
+      "siteId": "beiguan",
+      "studentName": "尋寶 6",
+      "topic": "另一個一線天－正斷層",
+      "lat": 24.911042,
+      "lng": 121.877175,
+      "photo": "stop-06.jpg",
+      "phenomena": [
+        "正斷層",
+        "一線天"
+      ],
+      "question": "找出有正斷層的那張",
+      "distractors": [
+        "stop-15.jpg",
+        "stop-17.jpg"
+      ],
+      "hint": "沿著岩層的紋路看過去，兩側有沒有錯開？哪一邊比較低？",
+      "cardText": "岩層受拉張力，上盤沿斷層面往下滑，就是正斷層。",
+      "storyFragment": "第六項寶物是一道錯開的岩層。大地曾經在這裡被拉開，留下了證據。",
+      "status": "approved"
+    },
+    {
+      "id": 7,
+      "siteId": "beiguan",
+      "studentName": "尋寶 7",
+      "topic": "公園年代已久，差異侵蝕和正斷層",
+      "lat": 24.910606,
+      "lng": 121.876372,
+      "photo": "stop-07.jpg",
+      "phenomena": [
+        "差異侵蝕",
+        "正斷層"
+      ],
+      "question": "找出軟硬不同的岩石被侵蝕得高低不平的那張",
+      "distractors": [
+        "stop-08.jpg",
+        "stop-18.jpg"
+      ],
+      "hint": "看看哪些地方凸出、哪些地方凹進去，想想哪一種岩石比較耐侵蝕。",
+      "cardText": "硬的岩石耐侵蝕而凸出，軟的被侵蝕得快而凹下，叫差異侵蝕。",
+      "storyFragment": "第七項寶物記錄著時間：同樣的風雨吹過，硬的留下來，軟的慢慢退後。",
+      "status": "approved"
+    },
+    {
+      "id": 8,
+      "siteId": "beiguan",
+      "studentName": "尋寶 8",
+      "topic": "入口最後一點",
+      "lat": 24.913425,
+      "lng": 121.878667,
+      "photo": "stop-08.jpg",
+      "phenomena": [
+        "礫石灘"
+      ],
+      "question": "找出石頭被海浪磨圓的那張",
+      "distractors": [
+        "stop-06.jpg",
+        "stop-20.jpg"
+      ],
+      "hint": "看看海邊石頭的邊角，是尖的還是圓的？",
+      "cardText": "石塊被海浪來回滾動、互相碰撞，稜角磨掉，變成圓圓的礫石。",
+      "storyFragment": "第八項寶物是一顆圓石。",
+      "status": "approved"
+    },
+    {
+      "id": 9,
+      "siteId": "jiebiao",
+      "studentName": "尋寶 9",
+      "topic": "入口發生了什麼事？",
+      "lat": 24.986503,
+      "lng": 121.971414,
+      "photo": "stop-09.jpg",
+      "phenomena": [
+        "落石",
+        "地震痕跡"
+      ],
+      "question": "找出看得到岩塊崩落痕跡的那張",
+      "distractors": [
+        "pool-01.jpg",
+        "stop-02.jpg"
+      ],
+      "hint": "看看入口附近的大石頭，它們原本應該在哪裡？",
+      "cardText": "大地震動或長期風化會讓岩壁鬆動，岩塊因此崩落。",
+      "storyFragment": "第九項寶物是一個問題：這裡發生過什麼事？探險隊把答案放在心裡，繼續往前走。",
+      "status": "approved"
+    },
+    {
+      "id": 10,
+      "siteId": "jiebiao",
+      "studentName": "尋寶 10",
+      "topic": "0403 地震左移斷層、右移斷層",
+      "lat": 24.985964,
+      "lng": 121.971458,
+      "photo": "stop-10.jpg",
+      "phenomena": [
+        "平移斷層",
+        "左移斷層",
+        "右移斷層"
+      ],
+      "question": "找出岩層被斷層往左或往右錯開的那張",
+      "distractors": [
+        "stop-02.jpg",
+        "stop-14.jpg"
+      ],
+      "hint": "站在一側望向對面，對面的岩層往左還是往右移了？",
+      "cardText": "站在斷層一側看，對面往左移是左移斷層，往右移是右移斷層。",
+      "storyFragment": "第十項寶物是一條被推歪的線。大地移動時沒有留下聲音，只留下錯開的岩層。",
+      "status": "approved"
+    },
+    {
+      "id": 11,
+      "siteId": "jiebiao",
+      "studentName": "尋寶 11",
+      "topic": "平移斷層",
+      "lat": 24.986056,
+      "lng": 121.970481,
+      "photo": "stop-11.jpg",
+      "phenomena": [
+        "平移斷層"
+      ],
+      "question": "找出有平移斷層的那張",
+      "distractors": [
+        "stop-08.jpg",
+        "stop-14.jpg"
+      ],
+      "hint": "沿著平台上的岩層紋路看，有沒有在一條線上突然橫向錯開？",
+      "cardText": "兩側岩層沿斷層面水平錯動、高度不變，就是平移斷層。",
+      "storyFragment": "第十一項寶物要往旁邊看：大地有時不往上推、也不往下拉，而是往旁邊滑。",
+      "status": "approved"
+    },
+    {
+      "id": 12,
+      "siteId": "jiebiao",
+      "studentName": "尋寶 12",
+      "topic": "逆斷層",
+      "lat": 24.986256,
+      "lng": 121.970786,
+      "photo": "stop-12.jpg",
+      "phenomena": [
+        "逆斷層",
+        "海蝕凹壁"
+      ],
+      "question": "找出有逆斷層的那張",
+      "distractors": [
+        "stop-03.jpg",
+        "stop-15.jpg"
+      ],
+      "hint": "找一層顏色明顯的岩層，看它在哪裡斷開，哪一邊被推得比較高？",
+      "cardText": "岩層受擠壓，上盤沿斷層面往上推，就是逆斷層。",
+      "storyFragment": "第十二項寶物是一股推力。",
+      "status": "approved"
+    },
+    {
+      "id": 13,
+      "siteId": "laila",
+      "studentName": "尋寶 13",
+      "topic": "火成岩黃斑石",
+      "lat": 25.003003,
+      "lng": 121.998861,
+      "photo": "stop-13.jpg",
+      "phenomena": [
+        "火成岩"
+      ],
+      "question": "找出有火成岩的那張",
+      "distractors": [
+        "stop-10.jpg",
+        "stop-17.jpg"
+      ],
+      "hint": "比比看三張照片，哪一張有一塊岩石和周圍一層一層的岩層長得不一樣？",
+      "cardText": "火成岩是岩漿冷卻凝固而成，和一層層堆積的沉積岩不同。",
+      "storyFragment": "第十三項寶物來自地底深處：它曾經是滾燙的岩漿，後來在這裡慢慢冷卻。",
+      "status": "approved"
+    },
+    {
+      "id": 14,
+      "siteId": "laila",
+      "studentName": "尋寶 14",
+      "topic": "包裹岩（鹽埕背包在裡面）",
+      "lat": 25.003103,
+      "lng": 121.999342,
+      "photo": "stop-14.jpg",
+      "phenomena": [
+        "包裹岩",
+        "蜂窩石"
+      ],
+      "question": "找出有包裹岩的那張",
+      "distractors": [
+        "stop-05.jpg",
+        "stop-11.jpg"
+      ],
+      "hint": "看看石頭表面，有沒有一圈外殼，包著顏色或質地不同的部分。",
+      "cardText": "一種岩石被另一種岩石包在裡面，留下它們形成先後的線索。",
+      "storyFragment": "第十四項寶物像一個背包，裡面還裝著另一塊石頭。探險隊的背包，也越來越重了。",
+      "status": "approved"
+    },
+    {
+      "id": 15,
+      "siteId": "laila",
+      "studentName": "尋寶 15",
+      "topic": "蜂窩石",
+      "lat": 25.003017,
+      "lng": 121.999867,
+      "photo": "stop-15.jpg",
+      "phenomena": [
+        "蜂窩石"
+      ],
+      "question": "找出有蜂窩石的那張",
+      "distractors": [
+        "stop-20.jpg",
+        "pool-02.jpg"
+      ],
+      "hint": "靠近看石頭表面，有沒有一個一個的小凹洞？",
+      "cardText": "海水帶來的鹽分在岩石表面結晶，把砂粒一點點撐落，留下蜂窩狀的洞。",
+      "storyFragment": "第十五項寶物滿是小洞，像海風留下的指紋。",
+      "status": "approved"
+    },
+    {
+      "id": 16,
+      "siteId": "maoao",
+      "studentName": "尋寶 16",
+      "topic": "船長小吃－文化探究",
+      "lat": 25.012117,
+      "lng": 121.990439,
+      "photo": "stop-16.jpg",
+      "phenomena": [
+        "漁村聚落"
+      ],
+      "question": "找出看得到漁村生活的那張",
+      "distractors": [
+        "stop-03.jpg",
+        "pool-02.jpg"
+      ],
+      "hint": "找找看，哪裡有房子、店家或廟，看得出有人在海邊生活。",
+      "cardText": "漁村依海而生，漁獲、小吃與廟宇，都是海邊人家的日常。",
+      "storyFragment": "補給站到了。探險隊放下背包，吃一頓熱騰騰的午餐，羅盤也安靜地休息一會兒。",
+      "status": "approved"
+    },
+    {
+      "id": 17,
+      "siteId": "maoao",
+      "studentName": "尋寶 17",
+      "topic": "福連國小－峽灣地形",
+      "lat": 25.013064,
+      "lng": 121.992119,
+      "photo": "stop-17.jpg",
+      "phenomena": [
+        "峽灣地形"
+      ],
+      "question": "找出海岸往陸地凹進去、形成海灣的那張",
+      "distractors": [
+        "stop-07.jpg",
+        "stop-11.jpg"
+      ],
+      "hint": "抬頭看海岸線，是直直的，還是彎進陸地裡？",
+      "cardText": "海水深入陸地、兩側有山或岬角環抱，形成安靜的海灣。",
+      "storyFragment": "第十七項寶物是一整片海灣。船在這裡靠岸，人也在這裡住了下來。",
+      "status": "approved"
+    },
+    {
+      "id": 18,
+      "siteId": "longdong",
+      "studentName": "尋寶 18",
+      "topic": "美麗的公共廁所－四稜砂岩",
+      "lat": 25.112814,
+      "lng": 121.919961,
+      "photo": "stop-18.jpg",
+      "phenomena": [
+        "四稜砂岩"
+      ],
+      "question": "找出有四稜砂岩的那張",
+      "distractors": [
+        "stop-07.jpg",
+        "stop-10.jpg"
+      ],
+      "hint": "靠近看看岩石的顆粒與表面，再想想四稜砂岩是由什麼組成的。",
+      "cardText": "四稜砂岩由石英砂粒緊密膠結而成，非常堅硬。",
+      "storyFragment": "第十八項寶物最堅硬。龍洞的岩壁經得起海浪拍打，也撐得住攀岩的人。",
+      "status": "approved"
+    },
+    {
+      "id": 19,
+      "siteId": "longdong",
+      "studentName": "尋寶 19",
+      "topic": "攀岩場－正、逆斷層；斷層擦痕",
+      "lat": 25.112856,
+      "lng": 121.921792,
+      "photo": "stop-19.jpg",
+      "phenomena": [
+        "正斷層",
+        "逆斷層",
+        "斷層擦痕",
+        "四稜砂岩"
+      ],
+      "question": "找出岩壁上看得到斷層擦痕的那張",
+      "distractors": [
+        "stop-13.jpg",
+        "stop-02.jpg"
+      ],
+      "hint": "看看岩壁表面，有沒有一道道朝同一個方向的平行刮痕？",
+      "cardText": "斷層兩側岩塊互相摩擦，在岩面留下平行刮痕，叫斷層擦痕。",
+      "storyFragment": "第十九項寶物是大地的刮痕，它在說：這裡的岩塊曾經互相推擠、滑過。",
+      "status": "approved"
+    },
+    {
+      "id": 20,
+      "siteId": "longdong",
+      "studentName": "尋寶 20",
+      "topic": "秘境",
+      "lat": 25.111994,
+      "lng": 121.922881,
+      "photo": "stop-20.jpg",
+      "phenomena": [
+        "節理",
+        "四稜砂岩"
+      ],
+      "question": "找出岩壁上布滿節理的那張",
+      "distractors": [
+        "stop-01.jpg",
+        "stop-15.jpg"
+      ],
+      "hint": "看看岩壁上的裂縫，是零亂的，還是朝幾個方向整齊排列？",
+      "cardText": "岩石受力裂開、但兩側沒有錯動的裂縫，叫節理。",
+      "storyFragment": "第二十項寶物藏在秘境的岩壁上，一條條裂縫，就像羅盤上的刻度。",
+      "status": "approved"
+    }
+  ]
+}

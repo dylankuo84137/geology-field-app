@@ -1,0 +1,12 @@
+{
+  "name": "geology-field-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check-content.mjs",
+    "e2e": "node tests/e2e/flow.mjs",
+    "build": "node scripts/build-precache.mjs"
+  }
+}
